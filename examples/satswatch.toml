@@ -1,0 +1,21 @@
+# SatsWatch example configuration
+# Copy to ~/.config/satswatch/config.toml (or run `satswatch init`).
+# The Nostr secret key is NEVER stored here: set SATSWATCH_NOSTR_KEY.
+
+# Esplora-compatible API root. mempool.space is the default (free, no key).
+# Alternatives: "https://blockstream.info/api" or your own node,
+# e.g. "http://localhost:3000/api".
+esplora_url = "https://mempool.space/api"
+
+# Seconds between polls in `satswatch run`.
+poll_interval = 60.0
+
+# Nostr relays for announcements (NIP-01 kind 1 notes).
+relays = ["wss://relay.damus.io", "wss://nos.lol", "wss://relay.primal.net"]
+
+# Announce unconfirmed transactions immediately (true), or wait until
+# they confirm (false). Unconfirmed alerts say "unconfirmed".
+announce_unconfirmed = true
+
+# Where the SQLite state file lives.
+data_dir = "~/.local/share/satswatch"

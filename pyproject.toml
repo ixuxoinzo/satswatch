@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "satswatch"
+version = "0.1.0"
+description = "Watch-only Bitcoin address monitor with Nostr (NIP-01) alerts"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Rike Aji Pangestu" }]
+keywords = ["bitcoin", "nostr", "watch-only", "mempool", "esplora"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications",
+]
+dependencies = [
+    "requests>=2.28",
+    "websocket-client>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+satswatch = "satswatch.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["satswatch*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
